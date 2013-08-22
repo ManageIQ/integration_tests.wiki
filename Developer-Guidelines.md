@@ -13,7 +13,7 @@ Contributing
   requests are easier to review, and thus will be merged in more quickly.
 - After submitting a request, be ready to work closely with a reviewer to get it
   tested and integrated into the overall test suite.
-- Follow the Code Style guidelines to make your pull request as easy to review
+- Follow the [[Code Style|Developer-Guidelines#code-style]] guidelines to make your pull request as easy to review
   as possible.
 - If your request requires the use of private information that can't be
   represented in the data file templates (probably cfme_data.yaml), please
@@ -31,7 +31,7 @@ Contributing
 Reviewers
 ---------
 
-Reviewers will be looking to make sure that the 'Contributing' guidelines are
+Reviewers will be looking to make sure that the [[Contributing|Developer-Guidelines#contributing]] guidelines are
 being met. Some of the things that go into the review process:
 - Newly added tests will be run against a clean appliance.
 - Adherence to code style guidelines will be checked.
@@ -49,7 +49,7 @@ Code Style
 We adhere to Python's
 [PEP 8 style guide](http://www.python.org/dev/peps/pep-0008/), occasionally
 allowing exceptions for the sake of readability. This is covered in the
-"Foolish Consistency" section of PEP 8.
+"[Foolish Consistency](http://www.python.org/dev/peps/pep-0008/#a-foolish-consistency-is-the-hobgoblin-of-little-minds)" section of PEP 8.
 
 We also do a few things that aren't explicitly called out in PEP 8:
 
