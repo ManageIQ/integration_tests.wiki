@@ -43,6 +43,8 @@ If tests fail, reviewers *WILL*:
 - ...give you insight into any related data files used.
 - ...not thoroughly debug the failing test(s).
 
+**Reviewers must never merge their own pull requests.**
+
 Code Style
 ----------
 
