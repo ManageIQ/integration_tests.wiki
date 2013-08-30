@@ -126,4 +126,4 @@ In addition to specifying --display :99, --fps 60 is passed to ensure no steps a
 
 To record test runs in one shot, the following pattern can be followed (changing the py.test invocation as needed, of course):
 
-    $ recordmydesktop --display :99 --fps 60 -o test_label.ogv & py.test -k test_label --highlight && pkill recordmydesktop
+    $ recordmydesktop --display :99 --fps 60 -o test_label.ogv & py.test -k test_label --highlight; pkill recordmydesktop
