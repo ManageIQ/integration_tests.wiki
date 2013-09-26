@@ -51,7 +51,8 @@ Code Style
 We adhere to Python's
 [PEP 8 style guide](http://www.python.org/dev/peps/pep-0008/), occasionally
 allowing exceptions for the sake of readability. This is covered in the
-"[Foolish Consistency](http://www.python.org/dev/peps/pep-0008/#a-foolish-consistency-is-the-hobgoblin-of-little-minds)" section of PEP 8.
+"[Foolish Consistency](http://www.python.org/dev/peps/pep-0008/#a-foolish-consistency-is-the-hobgoblin-of-little-minds)" section of PEP 8. Information on using linting tools to help with this can be found
+on the [[linty freshness]] page.
 
 We also do a few things that aren't explicitly called out in PEP 8:
 
