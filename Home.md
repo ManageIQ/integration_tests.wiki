@@ -1,6 +1,7 @@
 Welcome to the cfme_tests wiki!
 
 - [[Developer Guidelines]]
+- [[linty freshness]]
 - [[Selenium over VNC]]
 - [[Using a specific version of Firefox]]
 - [[Setting up Eclipse environment]]
