@@ -34,7 +34,7 @@ IDE Integration
 Sublime Text 2 & 3
 ------------------
 
-The excellent Flake8Lint package for the sublime text editor will do automatic linting using the flake8 tool.
+The excellent [Flake8 Lint](https://sublime.wbond.net/packages/Python%20Flake8%20Lint) for the sublime text editor will do automatic linting using the flake8 tool.
 To configure it to follow our guidelines, Add the following options to your `Flake8Lint.sublime-settings` file:
 
 ```yaml
