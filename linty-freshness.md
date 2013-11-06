@@ -51,7 +51,7 @@ If you have Melpa or Marmalade package repos already set up, you can install the
 
 To activate on all Python files, add this to your emacs configuration:
 
-```lisp
+```el
 (autoload 'flymake-python-pyflakes-load "flymake-python-pyflakes" nil t)
 (eval-after-load 'python-mode
   '(add-hook 'python-mode-hook 'flymake-python-pyflakes-load))
@@ -63,7 +63,7 @@ To use flake8 and our particular rules:
 - Set `Flymake Python Pyflakes Executable` to `flake8`
 - Add to `Flymake Python Pyflakes Extra Arguments`:
   * `--max-line-length=100`
-  * `--ignore E128`
+  * `--ignore=E128`
 
 Others
 ------
