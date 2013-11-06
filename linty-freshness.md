@@ -49,21 +49,19 @@ See [flymake-python-pyflakes.el](https://github.com/purcell/flymake-python-pyfla
 
 ##### Install Package #####
 
-If you have Melpa or Marmalade package repos already set up, just do `M-x package-install` `flymake-python-pyflakes`.
+If you have Melpa or Marmalade package repos already set up, you can install the package by `M-x package-install`, `flymake-python-pyflakes`.
 
-##### Activate on all Python files #####
+To activate on all Python files, add this to your emacs configuration:
 
-Add this to your emacs configuration 
-
-```elisp
+```el
 (autoload 'flymake-python-pyflakes-load "flymake-python-pyflakes" nil t)
 (eval-after-load 'python-mode
   '(add-hook 'python-mode-hook 'flymake-python-pyflakes-load))
 ```
 
-##### Update the configuration  #####
+To use flake8 and our particular rules:
 
-- `M-x customize-group` `flymake-python-pyflakes`
+- `M-x customize-group`, `flymake-python-pyflakes`
 - Set `Flymake Python Pyflakes Executable` to `flake8`
 - Add to `Flymake Python Pyflakes Extra Arguments`:
   * `--max-line-length=100`
