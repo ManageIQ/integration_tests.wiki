@@ -51,7 +51,7 @@ If you have Melpa or Marmalade package repos already set up, you can install the
 
 To activate on all Python files, add this to your emacs configuration:
 
-```el
+```lisp
 (autoload 'flymake-python-pyflakes-load "flymake-python-pyflakes" nil t)
 (eval-after-load 'python-mode
   '(add-hook 'python-mode-hook 'flymake-python-pyflakes-load))
