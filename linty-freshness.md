@@ -47,8 +47,6 @@ Emacs
 
 See [flymake-python-pyflakes.el](https://github.com/purcell/flymake-python-pyflakes).
 
-##### Install Package #####
-
 If you have Melpa or Marmalade package repos already set up, you can install the package by `M-x package-install`, `flymake-python-pyflakes`.
 
 To activate on all Python files, add this to your emacs configuration:
