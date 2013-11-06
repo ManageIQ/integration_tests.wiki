@@ -42,6 +42,31 @@ To configure it to follow our guidelines, Add the following options to your `Fla
 "ignore": ["E128"]
 ```
 
+Emacs
+-----
+
+See [flymake-python-pyflakes.el](https://github.com/purcell/flymake-python-pyflakes).
+
+### Install Package ###
+
+If you have Melpa or Marmalade package repos already set up, just do `M-x package-install` `flymake-python-pyflakes`.
+
+### Add this to your emacs configuration ###
+
+```emacs-lisp
+(autoload 'flymake-python-pyflakes-load "flymake-python-pyflakes" nil t)
+(eval-after-load 'python-mode
+  '(add-hook 'python-mode-hook 'flymake-python-pyflakes-load))
+```
+
+### Update the configuration  ###
+
+- `M-x customize-group` `flymake-python-pyflakes`
+- Set `Flymake Python Pyflakes Executable` to `flake8`
+- Add to `Flymake Python Pyflakes Extra Arguments`:
+  * `--max-line-length=100`
+  * `--ignore E128`
+
 Others
 ------
 
