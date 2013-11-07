@@ -5,6 +5,8 @@ There are many handy tools that can be used to check your code against establish
 tool called `flake8` exists to combine these tools into one easy-to-use package. `flake8` is used
 by reviewers on pull requests for style compliance, so it's a good idea to run `flake8` before submitting code for review.
 
+**All new content in pull requests is expected to pass flake8 linting.**
+
 Manual Invocation
 -----------------
 
