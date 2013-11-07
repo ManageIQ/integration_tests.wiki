@@ -56,11 +56,14 @@ on the [[linty freshness]] page.
 
 We also do a few things that aren't explicitly called out in PEP 8:
 
+- The github pull request pane is our primary code review medium, and has a minimum
+  width of 100 characters. As a result, our maximum line length is 100 characters,
+  rather than 80.
 - When wrapping long conditionals, indent trailing lines twice, just like with
   function names and any other block statement (they usually end with colons):
 
   ```python
-    if this_extremely_long_variable_name_takes_up_the_whole_line and
+    if this_extremely_long_variable_name_takes_up_the_whole_line and \
             you_need_to_wrap_your_conditional_to_the_next_line:
         # Two indents help clearly separate the wrapped conditional
         # from the following code.
