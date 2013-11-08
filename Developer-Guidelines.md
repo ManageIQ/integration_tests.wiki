@@ -129,8 +129,6 @@ Other useful code style guidelines:
 cfme_tests
 ==========
 
-**testing of the CFME UI**
-
 Layout
 ------
 
