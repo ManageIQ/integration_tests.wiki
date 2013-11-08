@@ -126,69 +126,17 @@ Other useful code style guidelines:
 - [PEP 20 - The Zen of Python](http://www.python.org/dev/peps/pep-0020)
 - [PEP 257 - Docstring Conventions](http://www.python.org/dev/peps/pep-0257)
 
-cfme_pages
-==========
-
-**pages are read-only python modeling of the CFME UI, used by cfme_tests**
-
-The `cfme_pages` project exists to model the CFME UI in Python, allowing the
-functional tests of the UI in `cfme_tests` to be ignorant of the underlying
-page structure. As such, UI elements (pages, regions, forms, etc.) modeled in
-`cfme_pages` must provide helper methods and properties to expose a usable
-interface to `cfme_tests`. This is explained in more detail in the section on
-"Writing Tests".
-
-As mentioned in the `cfme_pages`
-[README](https://github.com/RedHatQE/cfme_pages/blob/master/README.md),
-pages should be modeled as a part of writing tests in `cfme_tests`. Code in
-`cfme_pages` must never depend on code in `cfme_tests`. If this is required,
-either the required code in `cfme_tests` needs to be moved to `cfme_pages`, or
-the code being written actually belongs in `cfme_tests`.
-
-Layout
-------
-
-`cfme_pages/`
-- `pages/` Top-level pages container. The structure of this directory
-  should mimic the layout of the CFME UI as much as possible.
-- `tests/` Top-level tests container.
-- `common/` Common code that can be used outside of the test context.
-  Modules here can be used by both `cfme_pages` and `cfme_tests`
-- `plugin/` Common py.test plugins used by both `cfme_pages`
-  and `cfme_tests`
-- `scripts/` Useful scripts for QE developers that aren't used during a
-  test run
-
-Testing Pages
--------------
-
-The pages tests are a cursory smoke test. Making them more thorough will
-likely end up duplicating effort between `cfme_tests` and `cfme_pages`.
-
-Tests in `cfme_pages` have the following properties:
-
-  - They pass on a freshly deployed appliance with no configuration beyond the
-    defaults.
-  - They are idempotent, producing the same result when run multiple times.
-  - They make no changes to an appliance, leaving no evidence of having been run
-    on an appliance.
-
-**It is not important for the pages tests to achieve 100% coverage on the pages themselves. `cfme_pages` is a vehicle through which we aim to achieve 100% coverage of the CFME UI in a `cfme_tests` test run. Therefore, 100% coverage of `cfme_pages` will only be achieved during the course of a complete `cfme_tests` test run.**
-
-Practically, this means that any test that enters data into the appliance
-belongs in `cfme_tests`. Pages that can't be tested without entering data into
-the appliance are acceptable, provided they are covered by code (or a related
-issue, but code is preferred) in `cfme_tests`.
-
 cfme_tests
 ==========
 
-**Read/write destructive testing of the CFME UI**
+**testing of the CFME UI**
 
 Layout
 ------
 
 `cfme_tests/`
+- `pages/` Top-level pages container. The structure of this directory
+  should mimic the layout of the CFME UI as much as possible.
 - `tests/` Top-level tests container
   - `appliance/` Appliance tests, generally using tools other than the UI to
     inspect appliance internals, like verify installed packages or required
@@ -213,6 +161,22 @@ Layout
   well as convenience mappings for model to table names.
 - `scripts/` Useful scripts for QE developers that aren't used during
   a test run
+
+Writing Pages
+-------------
+
+Pages are read-only python modeling of the CFME UI, used by tests
+
+Pages to model the CFME UI in Python, allowing the
+functional tests of the UI to be ignorant of the underlying
+page structure. As such, UI elements (pages, regions, forms, etc.) modeled in
+`cfme_pages` must provide helper methods and properties to expose a usable
+interface to `cfme_tests`. This is explained in more detail in the section on
+"Writing Tests".
+
+As mentioned in the [README](https://github.com/RedHatQE/cfme_tests/blob/master/README.md),
+pages should be modeled as a part of writing tests. Code in
+`cfme_pages` must never depend on code in `cfme_tests`.
 
 
 Writing Tests
@@ -264,4 +228,3 @@ Coming Soon
 
 There are a lot of generally useful fixtures, marks, and utilities that should
 probably be mentioned in here. They'll be appearing soon.
-
