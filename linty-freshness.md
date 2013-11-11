@@ -55,7 +55,7 @@ To activate on all Python files, add this to your emacs configuration:
 
 ```el
 (autoload 'flymake-python-pyflakes-load "flymake-python-pyflakes" nil t)
-(eval-after-load 'python-mode
+(eval-after-load 'python
   '(add-hook 'python-mode-hook 'flymake-python-pyflakes-load))
 ```
 
