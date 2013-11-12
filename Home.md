@@ -6,6 +6,4 @@ Welcome to the cfme_tests wiki!
 - [[Using a specific version of Firefox]]
 - [[Setting up Eclipse environment]]
 - [[PyLint Eclipse Setup]]
-- Project READMEs
-  - [cfme_tests](https://github.com/RedHatQE/cfme_tests/blob/master/README.md)
-  - [cfme_pages](https://github.com/RedHatQE/cfme_pages/blob/master/README.md)
+- [cfme_tests README](https://github.com/RedHatQE/cfme_tests/blob/master/README.md)
