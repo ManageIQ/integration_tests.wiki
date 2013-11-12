@@ -33,6 +33,7 @@ Reviewers
 
 Reviewers will be looking to make sure that the [[Contributing|Developer-Guidelines#contributing]] guidelines are
 being met. Some of the things that go into the review process:
+- Pull request branches will be rebased against current master before testing.
 - Newly added tests will be run against a clean appliance.
 - Adherence to code style guidelines will be checked.
 
@@ -41,9 +42,11 @@ If tests fail, reviewers *WILL*:
 - ...give you useful information about the appliance against which tests were run,
   such as the appliance version.
 - ...give you insight into any related data files used.
-- ...not thoroughly debug the failing test(s).
 
-**Reviewers must never merge their own pull requests.**
+If tests fail, reviewers *WILL NOT*:
+- ...thoroughly debug the failing test(s).
+
+**Reviewers must never approve their own pull requests.**
 
 Code Style
 ----------
