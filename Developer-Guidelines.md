@@ -223,9 +223,3 @@ This Document
 
 This page is subject to change as our needs and policies evolve. Suggestions
 are always welcome.
-
-Coming Soon
------------
-
-There are a lot of generally useful fixtures, marks, and utilities that should
-probably be mentioned in here. They'll be appearing soon.
