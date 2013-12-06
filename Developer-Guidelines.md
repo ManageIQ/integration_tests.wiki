@@ -27,12 +27,21 @@ Contributing
   functionality may not be the most productive action. If in doubt, refer back
   to this document and update the copied code according to the current
   guidelines.
+- Please keep large lint changes separate from new features, though this point
+  should become less relevant over time
+- All pull requests should be squashed down to logical blocks of distinctive
+  functionality that work by themselves and do not result in brokenness of master
+  - As an example, if you were working on a test which required new pages,
+    utilities and tests, it would be OK to split the page, utility and test
+    changes into separate requests or commits, providing they were in the correct
+    order of dependency.
 
 Reviewers
 ---------
 
 Reviewers will be looking to make sure that the [[Contributing|Developer-Guidelines#contributing]] guidelines are
 being met. Some of the things that go into the review process:
+- Assign the PR to the reviewer
 - Pull request branches will be rebased against current master before testing.
 - Newly added tests will be run against a clean appliance.
 - Adherence to code style guidelines will be checked.
@@ -45,6 +54,9 @@ If tests fail, reviewers *WILL*:
 
 If tests fail, reviewers *WILL NOT*:
 - ...thoroughly debug the failing test(s).
+
+All requests require 2 approvals from two reviewers, after which time, the contributor
+may, permissions allowing, merge the commit him/herself.
 
 **Reviewers must never approve their own pull requests.**
 
@@ -62,6 +74,18 @@ We also do a few things that aren't explicitly called out in PEP 8:
 - The github pull request pane is our primary code review medium, and has a minimum
   width of 100 characters. As a result, our maximum line length is 100 characters,
   rather than 80.
+
+- When wrapping blocks of long lines, indent the trailing lines once, instead of
+  indenting to the opening bracket. This helps when there are large blocks of long
+  lines, to preserve some readability:
+
+  ```python
+    _really_really_long_locator_name = (True, "div > tr > td > a[title="this \
+        is just a little too long"])
+    _another_really_super_long_locator_name = (True, "div > tr > td > \
+        a[title="this is getting silly now"])
+  ```
+
 - When wrapping long conditionals, indent trailing lines twice, just like with
   function names and any other block statement (they usually end with colons):
 
@@ -114,6 +138,29 @@ We also do a few things that aren't explicitly called out in PEP 8:
   explain not just what code is doing, but why it's doing what it is, and what
   it's intended to achieve.
 
+  We have decided to use the following docstring format and use the "[Cartouche](https://github.com/rob-smallshire/cartouche)"
+  Sphinx plugin to generate nice docs. Details on the format can be found above,
+  but an example is described below.
+
+  ```python
+    def my_function(self, locator):
+        '''Runs the super cool function on a locator
+
+        Seriously, you have to try this
+
+        Note: You don't actually have to try it
+
+        Args:
+            locator: The name of a locator that can be described by using
+                multiple lines.
+
+	Returns:
+            Nothing at all.
+
+        Raises:
+	    CertainQuestionsError: Raises certain questions about the authors sanity.
+  ```
+
 - In addition to being broken up into the three sections of standard library,
   third-party, and the local application, imports should be sorted
   alphabetically. 'import' lines within those sections still come before
@@ -163,6 +210,20 @@ Layout
 - `scripts/` Useful scripts for QE developers that aren't used during
   a test run
 
+General Notes
+-------------
+
+- Avoid using time.sleep as much as possible to workaround quirks in the UI.
+  There is a wait_for utility that can be used to wait for arbitrary conditions.
+  In most cases there is some DOM visible change on the page which can be waited
+  for.
+- Avoid using time.sleep for waiting for changes to happen outside of the UI.
+  Consider using tools like mgmt_system to probe the external systems for
+  conditions for example.
+- If you feel icky about something you've written but don't know how to make
+  it better, ask someone. It's better to have it fixed before submitting it as
+  a pull request ;)
+
 Writing Pages
 -------------
 
@@ -178,6 +239,16 @@ interface to `cfme_tests`. This is explained in more detail in the section on
 As mentioned in the [README](https://github.com/RedHatQE/cfme_tests/blob/master/README.md),
 pages should be modeled as a part of writing tests. Code in
 `cfme_pages` must never depend on code in `cfme_tests`.
+
+When writing pages, a few points should be noted:
+  - Follow the standard naming convention for locators
+    - Name of element, followed by type from the type list
+  - Type list: button, select, text, textbox, radio, option
+  - Ensure that your element is presented in an expected way. As an example,
+    presenting a div containing and unordered list in one place and simply
+    the unordered list in another, causes an unpredictable inconsistency as
+    to how to handle the locator.
+  - Try to avoid using localized text as part of a locator where possible
 
 
 Writing Tests
@@ -202,6 +273,21 @@ Tests in `cfme_tests` have the following properties:
       appear to). If you can go beyond a flash message to verify a test
       action, do so.
 
+Some points when writing tests
+  - When naming a test, do not use a common part of multiple test names as a test
+    name itself. In the example below, trying to run a single test called
+    test_provider_add, not only runs that test, but also test_provider_add_new
+    and test_provider_add_delete, as pytest uses string matching for test names.
+    test_provider_add should have a suffix making it unique. In this way a tester
+    can choose the run just the single test on its own, or the group of tests, whose
+    names all begin the same way.
+    - test_provider_add - Adds a provider
+    - test_provider_add_new - Adds a new provider type
+    - test_provider_add_delete - Adds a provider and then deletes it
+  - Where a clean-up is required, it should be carried out in a Finalizer. In this
+    way we prevent leaving an appliance dirty if the test fails as the clean up will
+    happen regardless.
+  - Keep all properties, fixtures and functions together
 
 Fixtures
 --------
