@@ -40,6 +40,18 @@ To use the above snippet,
 
 It will start ipython in emacs' shell buffer.
 
+### Starting up a browser ###
+Note, this may get out of date quickly
+```py
+import cfme.fixtures.pytest_selenium as s
+import cfme.fixtures.configuration as conf
+conf.init()
+s.selenium().next()
+import cfme.login as login
+login.login_admin()
+```
+
+
 ### TODO ###
 * how to do completion
 * how to inspect values
