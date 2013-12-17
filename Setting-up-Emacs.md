@@ -36,6 +36,7 @@ I wrote a little bit of elisp to start a iPython notebook process for you from w
 To use the above snippet,
 * Go to any buffer that's visiting any file in your project (or any buffer whose `pwd` is in your project)
 * `M-x start-ipython-current-project` 
+* At the prompt, input the directory where your virtualenv lives
 
 It will start ipython in emacs' shell buffer.
 
