@@ -213,10 +213,10 @@ Layout
 General Notes
 -------------
 
-- Avoid using time.sleep as much as possible to workaround quirks in the UI.
-  There is a wait_for utility that can be used to wait for arbitrary conditions.
-  In most cases there is some DOM visible change on the page which can be waited
-  for.
+- Avoid using <code>time.sleep</code> as much as possible to workaround quirks in the UI.
+  There is a <code>utils.wait.wait_for</code> utility that can be used to wait for 
+  arbitrary conditions. In most cases there is some DOM visible change on the page
+  which can be waited for.
 - Avoid using time.sleep for waiting for changes to happen outside of the UI.
   Consider using tools like mgmt_system to probe the external systems for
   conditions for example.
