@@ -80,10 +80,10 @@ We also do a few things that aren't explicitly called out in PEP 8:
   lines, to preserve some readability:
 
   ```python
-    _really_really_long_locator_name = (True, "div > tr > td > a[title="this \
-        is just a little too long"])
+    _really_really_long_locator_name = (True, 'div > tr > td > a[title="this \
+        is just a little too long"]')
     _another_really_super_long_locator_name = (True, 'div > tr > td > \
-        a[title="this is getting silly now'])
+        a[title="this is getting silly now"]')
   ```
 
 - When wrapping long conditionals, indent trailing lines twice, just like with
