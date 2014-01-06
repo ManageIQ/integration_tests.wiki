@@ -1,7 +1,7 @@
 `utils.conf`: YAML file loader
 ===
 
-All YAML files stored in the `conf/` directory of the project are automatically parsed and loaded by the utils.conf module on request by the `utils.conf` module. The parsed files are exposed as importable attributes of the yaml file name in the module.
+All YAML files stored in the `conf/` directory of the project are automatically parsed and loaded by the utils.conf module on request by the `utils.conf` module. The parsed files are exposed as importable attributes of the yaml file name in the module.amongst a team of testers, and the other
 
 For example, consider the `conf/cfme_data.yaml` file:
 ```python
@@ -45,8 +45,6 @@ When loaded by the conf loader, the 'a' key will be automatically overridden by 
 ```python
 from utils.conf import example
 print example
-```
 
-```
 { 'a': 'bar', 'b': 'spam' }
 ```
