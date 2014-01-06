@@ -8,11 +8,15 @@ For example, consider the `conf/cfme_data.yaml` file:
 # Import utils.conf, use cfme_data with a fully qualified name
 import utils.conf
 provider = utils.conf.cfme_data['management_systems']['provider_name']
+```
 
+```python
 # Access cfme_data as an attribute of conf
 from utils import conf
 provider = conf.cfme_data['management_systems']['provider_name']
+```
 
+```python
 # Or just import cfme_data directly
 from utils.conf import cfme_data
 provider = .cfme_data['management_systems']['provider_name']
