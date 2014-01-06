@@ -24,3 +24,29 @@ provider = .cfme_data['management_systems']['provider_name']
 
 Local Configuration Overrides
 ===
+
+In addition to loading YAML files, the `utils.conf` loader supports local override files. This feature is useful for maintaining a shared set of config files for a team, while still allowing for local configuration.
+
+Take the following example YAML files:
+
+```yaml
+# conf/example.yaml
+a: 'foo'
+b: 'spam'
+```
+
+```yaml
+# conf/example.local.yaml
+a: ' bar'
+```
+
+When loaded by the conf loader, the 'a' key will be automatically overridden by the value in the local YAML file:
+
+```python
+from utils.conf import example
+print example
+```
+
+```
+{ 'a': 'bar', 'b': 'spam' }
+```
