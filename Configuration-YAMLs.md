@@ -45,6 +45,12 @@ When loaded by the conf loader, the 'a' key will be automatically overridden by 
 ```python
 from utils.conf import example
 print example
-
 { 'a': 'bar', 'b': 'spam' }
+```
+
+As a more practical example, the best way to override `base_url` in the `env` config is with a local override:
+
+```yaml
+# conf/env.local.yaml
+base_url: https://10.9.8.7/
 ```
