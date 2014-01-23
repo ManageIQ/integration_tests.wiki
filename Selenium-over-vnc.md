@@ -1,1 +1,1 @@
-Selenium over vnc lives [here](http://cfme-tests.readthedocs.org/guides/vnc_selenium.html)
+Selenium over vnc now lives [here](http://cfme-tests.readthedocs.org/guides/vnc_selenium.html)
