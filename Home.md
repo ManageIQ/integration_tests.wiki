@@ -8,4 +8,4 @@ Welcome to the cfme_tests wiki!
 - [Setting up Emacs](http://cfme-tests.readthedocs.org/guides/editors.html) *
 - [cfme_tests README](https://github.com/RedHatQE/cfme_tests/blob/master/README.md)
 
-* Now lives at http://cfme-tests.readthedocs.org/index.html
+|* Now lives at http://cfme-tests.readthedocs.org/index.html
