@@ -1,4 +1,4 @@
-Welcome to the cfme_tests wiki!
+Welcome to the ManageIQ/integration_tests wiki!
 
 - [Getting Started](http://cfme-tests.readthedocs.org/getting_started.html)
 - [Developer Guidelines](http://cfme-tests.readthedocs.org/guides/dev_guide.html)
