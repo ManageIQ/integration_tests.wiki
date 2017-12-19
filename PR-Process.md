@@ -80,3 +80,4 @@ Alternatively at step 8 above, Simone may find a large problem with the code. If
 
 # Full Lifecycle Flowchart
 
+![PR Process Flowchart](https://github.com/ManageIQ/integration_tests/blob/master/docs/pr_process.png)
